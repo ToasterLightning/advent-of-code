@@ -1,0 +1,1 @@
+I'm doing Advent of Code 2026! Planning on using Typescript and Golang for the problems, to practice using them.

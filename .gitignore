@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Advent of Code puzzle inputs (the author asks that these not be shared publicly)
+input.txt
+**/input*.txt
+
+# TypeScript build output
+dist/
+*.tsbuildinfo
+
+# Go binaries
+*.exe
+*.out
+*.test
+/bin/
+
+# Env / secrets (e.g. your AoC session cookie)
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
