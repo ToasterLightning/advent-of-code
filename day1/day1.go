@@ -27,10 +27,19 @@ func main() {
 		return b[1] - a[1]
 	})
 
+	fmt.Println("Part 1:")
 	fmt.Println(sortedCounter[:3])
 	res := 1
 	for i := 0; i < 3; i++ {
 		res *= sortedCounter[i][0]
+	}
+	fmt.Println(res)
+
+	fmt.Println("Part 2:")
+	fmt.Println(sortedCounter[len(sortedCounter)-3:])
+	res = 1
+	for i := 0; i < 3; i++ {
+		res *= sortedCounter[len(sortedCounter)-i-1][0]
 	}
 	fmt.Println(res)
 }
