@@ -1,25 +1,33 @@
 import fs from "node:fs";
 const input: string = fs.readFileSync("input.txt", "utf8").trimEnd();
 
-let count = 0;
-for (const code of input.split("\n")) {
+function lengthOfNewCode(oldCode: string): number {
     let length = 1;
-    for (; length < code.length; length++) {
+    for (; length < oldCode.length; length++) {
         let newCode = new Array(length).fill("?");
         let consistent = true;
-        for (let i = 0; i < code.length; i++) {
-            if (code[i] != "?") {
-                if (code[i] != newCode[i%length] && newCode[i%length] != "?") {
+        for (let i = 0; i < oldCode.length; i++) {
+            if (oldCode[i] != "?") {
+                if (oldCode[i] != newCode[i%length] && newCode[i%length] != "?") {
                     consistent = false;
                     break;
                 }
-                newCode[i % length] = code[i];
+                newCode[i % length] = oldCode[i];
             }
         }
         if (consistent) {
             break;
         }
     }
-    count += length;
+    return length
+}
+
+console.log("Part 1:")
+let count = 0;
+for (const oldCode of input.split("\n")) {
+    count += lengthOfNewCode(oldCode)
 }
 console.log(count)
+
+console.log("Part 2:")
+console.log(lengthOfNewCode(input.replaceAll("\n", "")))
